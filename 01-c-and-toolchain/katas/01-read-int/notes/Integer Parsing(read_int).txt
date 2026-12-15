@@ -1,0 +1,32 @@
+Integer Parsing(read_int)
+
+Goal: Convert user input string into Long and print it 
+
+
+Library requirements :
+stdio.h : printf, fgets, stdin
+stdlib.h : strol
+
+Why strol:
+I found atoi on w3schools but it has no error reporting. Example, atoi("abc") and atoi("0") both return 0, so I cant tell valid input from invalid input. 
+
+atoi_read_int_test output
+
+$./atoi_read_int_test
+Enter text
+hello
+converted : 0
+
+
+START 
+
+Create storage for user input (char array)
+Prompt user for a number 
+Read user input up to size of array -1 (fgets)
+Declare end pointer (strol sets it to first character it cant convert)
+convert To long with strtol(base10)
+print the long
+
+END 
+
+

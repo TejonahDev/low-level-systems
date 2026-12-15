@@ -1,24 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-//String to long prototype
-long convertToLong = strtol(pUserInt , pEndUserInt, 0 );
-
 
 int main(void){
-    char num[10];
+    char num[32];
     //propmt user for number
     printf("input number: \n");
-    //store inside num
-    scanf("%s", num);
 
-   //pointer to the end of user input 
-   int* remainderPointer = NULL;
+    //avoid buffer overflow reads up to sizeof(num)-1 chars
+    fgets(num, sizeof(num),stdin);
 
-   printf("User text is following number: %li" , convertToNumber);
+ //pointer to the end of user input 
+    char* endptr;
+
+//converts text to a number 
+    long convertToLong =  strtol(num , &endptr, 10 ); 
+
+
+   printf("User text is following number: %li\n" , convertToLong);
 }
 
 
-
-//call convertToLong
-int  convertToNumber = convertToLong(num,remainderPointer,0);
